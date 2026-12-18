@@ -23,7 +23,7 @@ load_dotenv(BASE_DIR / '.env')
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = [
     'career-point-3xl9.onrender.com',
@@ -123,3 +123,4 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS=[
     BASE_DIR /'webapp' /'static'
 ]
+STATIC_ROOT = BASE_DIR / 'staticfiles'
