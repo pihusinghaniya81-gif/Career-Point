@@ -1,0 +1,817 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f7f9fc;
+            min-height: auto;
+        }
+
+        header {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            background:#8bb6dd;
+            box-shadow: 0 5px 10px #0077B6;
+            position: sticky;
+            top: 0px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #6C63FF;
+        }
+       
+        nav {
+            background-color: #8bb6dd;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+           
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            transition: .3s;
+           
+        }
+
+        nav ul li a:hover {
+            color: #6C63FF;
+        }
+
+        .btns {
+            display: flex;
+            gap: 15px;
+          
+        }
+
+        button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .login {
+            background: transparent;
+            border: 3px solid #094884;
+            color: #094884;
+        }
+
+        .signup {
+            background: #094884;
+            color: white;
+        }
+        
+         .logo span{
+            color:#094884;
+        }
+
+        .hero-section{
+            width: 100%;
+            min-height: 500px;
+            background: url({% static 'home/image/lucknow.jpg' %});
+            background-size: cover;
+            background-position: center;
+            background-repeat:no-repeat ;
+           display: flex;
+            align-items: center;
+            padding: 80px 0;
+        }
+
+        .hero-content h1{
+        
+            font-size: 55px;
+            font-weight:700;
+        }
+
+        .hero-section p{
+          font-size: 20px;
+          margin: 18px 0 35px ;
+        }
+
+        .search-box{
+            background: #fff;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+        }
+        .from-control{
+            height: 55px;
+            border-radius: 8px;
+        }
+
+        .from-select{
+            height: 55px;
+            border-radius: 8px;
+        }
+        
+        .btn-primary{
+            height: 55px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        @media(max-width:992px){
+            .hero-section{
+                padding: 60px 0;
+            }
+
+            .hero-content{
+                font-size: 42px;
+            }
+        }
+
+        @media(max-width:768px){
+            .hero-section{
+                text-align: center;
+                padding: 50px 0;
+            }
+
+            .hero-content h1{
+               font-size: 34px;
+            }
+
+            .hero-content p{
+                font-size: 17px;
+            }
+
+            .search-box{
+                padding: 15px;
+            }
+        }
+
+        @media(max-width:576px){
+            .hero-content h1{
+                font-size: 28px;
+                   }
+
+            .hero-content p{
+                font-size: 15px;
+            }       
+        }
+
+
+        .job-card{
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 18px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.job-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.company-logo{
+    width:80px;
+}
+
+.job-card h4{
+    font-size:24px;
+    font-weight:600;
+}
+
+.job-card h6{
+    color:gray;
+    margin-bottom:15px;
+}
+
+.job-info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    color:#666;
+}
+
+.salary{
+    color:#0d9b41;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+
+.job-card{
+text-align:center;
+}
+
+.company-logo{
+margin-bottom:15px;
+}
+
+.job-info{
+justify-content:center;
+}
+
+}
+
+.job-card{
+    background:snow;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 18px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.job-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.company-logo{
+    width:120px;
+   
+}
+
+.job-card h4{
+    font-size:24px;
+    font-weight:600;
+}
+
+.job-card h6{
+    color:gray;
+    margin-bottom:15px;
+}
+
+.job-info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    color:#666;
+}
+
+.salary{
+    color:#0d9b41;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+
+.job-card{
+text-align:center;
+}
+
+.company-logo{
+margin-bottom:15px;
+
+}
+
+.job-info{
+justify-content:center;
+}
+
+}
+
+.sidebar-card{
+    text-decoration: none;
+    background:lemonchiffon;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.sidebar-card h4{
+    color:#333;
+}
+
+.sidebar-card label{
+    margin-bottom:8px;
+}
+
+.form-check{
+    margin-bottom:10px;
+}
+
+.sidebar-card button{
+    margin-top:10px;
+}
+.company-card{
+
+    background:lightcyan;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 8px rgb(108, 172, 198);
+    transition:.3s;
+
+}
+
+.company-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.company-card img{
+
+    width:70px;
+    margin-bottom:15px;
+
+}
+
+.company-card h5{
+
+    font-weight:bold;
+
+}
+
+.company-card p{
+
+    color:gray;
+    margin:15px 0;
+
+}
+
+.btn-primary{
+    border-radius:10px;
+    transition:.3s;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+}
+
+.footer{
+    background:#0f172a;
+    color:white;
+    padding:60px 10% 20px;
+   
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-top:80px; 
+}
+
+.footer-box{
+    flex:1;
+    min-width:220px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+}
+
+.footer-box p,
+.footer-box a{
+    display:block;
+    color:#d1d5db;
+    text-decoration:none;
+    margin:8px 0;
+}
+
+.footer-box a:hover{
+    color:#60a5fa;
+}
+
+.footer hr{
+    margin:30px 0 20px;
+    border:0;
+    border-top:1px solid #334155;
+}
+
+.copyright{
+    text-align:center;
+    color:#cbd5e1;
+}
+
+
+         </style>
+</head>
+
+<body>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <div class="container-fluid">
+       
+       <!---------Nav Bar----------->
+       <nav class="fixed-top">
+        <div class="row">
+            <div class="col-sm-12 p-0">
+                <header>
+
+                    <div class="logo">
+                        Career<span>Point</span>
+                    </div>
+                     
+                   
+                        <ul>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/about">About</a></li>
+                            <li><a href="/postajob">Post a Job</a></li>
+                            <li><a href="/companies">Companies</a></li>
+                            <li><a href="/salariguide">SalariGuide</a></li>
+                        </ul>
+                    
+
+                   
+                        
+                    
+
+                </header>
+            </div>
+        </div>
+       </nav>
+
+
+<!-----image seftion------->
+
+
+<div class="hero-section">
+    <div class="container-fluid">
+        <div class="row align-items-center hero-content">
+            <div class="col-lg-7 col-md-10">
+                <h1>Job in Lucknow</h1>
+                <p>Explore 350+ job opportunities in lucknow</p>
+                <form  class="search-box">
+                 <div class="row g-2">
+
+                    <div class="col-lg-5 col-md-12">
+                        <input type="text" class="form-control" placeholder="job tittle, keybord or company">
+</div>
+
+                         <div class="col-lg-4 col-md-6">
+                            <select class="form-select">
+                                <option>All Job Category</option>
+                                <option>Software</option>
+                                <option>Marketing</option>
+                                <option>Finance</option>
+                                <option>Design</option>
+                            </select>
+                         </div>
+
+                         <div class="col-lg-3 col-md-6 d-grid">
+                            <button class="btn btn-primary">
+                                search job
+                            </button>
+                         </div>
+                    </div>
+                 </div>
+                </form>
+            </div>
+        </div>
+    </div>
+<!-------job page------------->
+
+<div class="job-section py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fs-3 fw-bold">Showing 1 - 6 of 350+ jobs</h5>
+
+                    <select class="from-select w-auto fw-bold">
+                        <option>Most Relevant</option>
+                        <option>Newest</option>
+                        <option>Highest Salary</option>
+                    </select>
+                </div>
+<!---card1-->
+                  <div class="job-card mb-4">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center">
+                      <img src="{% static 'home/image/tcs.jpg' %}" class="company-logo">
+                    </div>
+                    <div class="col-md-7">
+                        <h4>Software Developer</h4>
+                        <h6>tata Consultancy Services</h6>
+                        <div class="job-info">
+                            <span>Lucknow</span>
+                            <span>2-4 Year</span>
+                            <span>Bachelor's</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 text-center">
+                        <h5 class="Salary">$2 - 7LPA</h5>
+                       <a href="/applyjob"><button class="btn btn-primary mt-2 ">Appply Job</button></a>
+                    </div>
+
+                </div>
+            </div>
+<!---card2--->
+              <div class="job-card mb-4">
+                <div class="row align-items-center">
+                  <div class="col-md-2 text-center">
+                    <img src="{% static 'home/image/infosys.jpg' %}" class="Company-logo" style=" height: 120px;">
+                  </div>  
+                  <div class="col-md-7">
+                    <h4>Frontend Developer</h4>
+                    <h6>infosys</h6>
+                    <div class="job-info">
+                        <span>Lucknow</span>
+                        <span>1-3Year</span>
+                        <span>Bechelor's</span>
+                    </div>
+                  </div>
+                  <div class="col-md-3 text-center">
+                    <h5 class="Salasry">$6 - 8LPA</h5>
+                  <a href="/applyjob"><button class="btn btn-primary mt-2 ">Appply Job</button></a>
+                  </div>
+                </div>
+              </div>
+
+              <!---card3--->
+              <div class="job-card mb-4">
+                <div class="row align-items-center">
+                  <div class="col-md-2 text-center">
+                    <img src="{% static 'home/image/wipro.jpg' %}" class="Company-logo" style=" height: 120px;">
+                  </div>  
+                  <div class="col-md-7">
+                    <h4>Backend Developer</h4>
+                    <h6>Wipro Limited</h6>
+                    <div class="job-info">
+                        <span>Lucknow</span>
+                        <span>2-5Year</span>
+                        <span>Bechelor's</span>
+                    </div>
+                  </div>
+                  <div class="col-md-3 text-center">
+                    <h5 class="Salasry">$2.5 - 4LPA</h5>
+                    <a href="/applyjob"><button class="btn btn-primary mt-2 ">Appply Job</button></a>
+                  </div>
+                </div>
+              </div>
+
+<!---card4--->
+              <div class="job-card mb-4">
+                <div class="row align-items-center">
+                  <div class="col-md-2 text-center">
+                    <img src="{% static 'home/image/accunture.jpg' %}" class="Company-logo" style=" height: 120px; width: 130px;">
+                  </div>  
+                  <div class="col-md-7">
+                    <h4>UI/UX Designer</h4>
+                    <h6>Accoenture</h6>
+                    <div class="job-info">
+                        <span>Lucknow</span>
+                        <span>2-4Year</span>
+                        <span>Bechelor's</span>
+                    </div>
+                  </div>
+                  <div class="col-md-3 text-center">
+                    <h5 class="Salasry">$1.3 - 6LPA</h5>
+                  <a href="/applyjob"><button class="btn btn-primary mt-2 ">Appply Job</button></a>
+                  </div>
+                </div>
+              </div>
+
+
+       
+</div>
+
+            <!-- Right Sidebar -->
+<div class="col-lg-4">
+
+    <!-- Filter Card -->
+    <div class="sidebar-card mb-4">
+
+        <h4 class="mb-3">Filter Jobs</h4>
+
+        <label class="fw-bold">Job Type</label>
+
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Full Time</label>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Part Time</label>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Internship</label>
+        </div>
+
+        <label class="fw-bold">Experience</label>
+
+        <select class="form-select mb-3">
+            <option>Select Experience</option>
+            <option>Fresher</option>
+            <option>1-3 Years</option>
+            <option>3-5 Years</option>
+        </select>
+
+        <label class="fw-bold">Salary</label>
+
+        <select class="form-select mb-3">
+            <option>Select Salary</option>
+            <option>3-5 LPA</option>
+            <option>5-8 LPA</option>
+            <option>8-12 LPA</option>
+        </select>
+
+        <a href="/applyjob"><button class="btn btn-primary mt-2 ">Appply Job</button></a>
+
+    </div>
+
+    <!-- Resume Card -->
+    <div class="sidebar-card text-center">
+
+        <a href="/resum"><img src="" class="img-fluid mb-3" width="120">
+
+        <h5>Upload Your Resume</h5></a>
+
+        <p class="text-muted">
+            Get noticed by top companies and apply faster.
+        </p>
+
+        <button class="btn btn-outline-primary w-100">
+            Upload Resume
+        </button>
+
+    </div>
+
+</div>
+        </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Companies Start -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2>Top Companies Hiring in Lucknow</h2>
+
+            <p>Apply to India's leading IT companies.</p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="company-card">
+
+                    <img src="{% static 'home/image/hcl.jpg' %}" alt="" style="width:200px;">
+
+                    <h5>TCS</h5>
+
+                    <p>120 Open Jobs</p>
+
+                    <button class="btn btn-outline-primary">
+                        View Jobs
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="company-card">
+
+                    <img src="{% static 'home/image/tcs.jpg' %}" alt="" style="width: 200px;">
+
+                    <h5>Infosys</h5>
+
+                    <p>95 Open Jobs</p>
+
+                    <button class="btn btn-outline-primary">
+                        View Jobs
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="company-card">
+
+                    <img src="{% static 'home/image/wipro.jpg' %}" alt="" style="width: 220px;">
+
+                    <h5>Wipro</h5>
+
+                    <p>80 Open Jobs</p>
+
+                    <button class="btn btn-outline-primary">
+                        View Jobs
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="company-card">
+
+                    <img src="{% static 'home/image/accunture.jpg' %}" alt="" style="width: 200px; height: 200px;">
+
+                    <h5>TCS</h5>
+
+                    <p>110 Open Jobs</p>
+
+                    <button class="btn btn-outline-primary">
+                        View Jobs
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Back To Home -->
+
+<section class="py-5 text-center">
+
+    <a href="/" class="btn btn-primary px-5 py-3">
+        <i class="fa-solid fa-house"></i> Back to Home
+    </a>
+
+</section>
+
+  <footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>Career Point</h3>
+            <p>Advertise Your jobs millions of monthly users and search 15.8
+                millions CVs in our database.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#About">About</a>
+            <a href="#job">Job</a>
+            <a href="#Salari Guide">Salari Guide</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>📧 support@career.com</p>
+            <p>📞 +91 98765 43210</p>
+            <p>📍 India</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Follow Us</h3>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">YouTube</a>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        © 2026 Career Point. All Rights Reserved.
+    </p>
+
+</footer>
+    </div>
+
+    </body>
+    </html>

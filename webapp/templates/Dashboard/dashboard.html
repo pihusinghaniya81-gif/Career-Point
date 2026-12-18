@@ -1,0 +1,1738 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CareerPoint - Dashboard</title>
+
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #102a43;
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 80px;
+
+    z-index: 2000;
+}
+
+
+header {
+    height: 80px;
+    width: 100%;
+
+    background: #8bb6dd;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    box-shadow: 0 5px 10px #0077B6;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 28px;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+.logo span span {
+    color: #094884;
+}
+
+
+/* =====================================================
+   NAVBAR LINKS
+===================================================== */
+
+nav ul {
+    display: flex;
+
+    list-style: none;
+
+    gap: 28px;
+
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+
+    color: #333;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #094884;
+}
+
+
+/* =====================================================
+   USER MENU
+===================================================== */
+
+.user-menu {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.profile-icon {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 50%;
+
+    background: #094884;
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+.three-dot {
+ background: transparent; 
+ border: none;
+  color: #094884; 
+  font-size: 22px;
+   padding: 5px 8px; 
+   cursor: pointer; 
+} 
+.three-dot:hover { 
+    color: #6C63FF; 
+}
+
+
+
+
+/* =====================================================
+   USER DROPDOWN
+===================================================== */
+
+
+
+/* MAIN LAYOUT */
+
+.dashboard-layout {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    padding-top: 0;
+    margin-top: 0;
+}
+/* SIDEBAR */
+
+.sidebar {
+    position: sticky;
+    top: 80px;
+    align-self: flex-start;
+    flex: 0 0 240px;
+    width: 240px;
+    height: calc(100vh - 80px);
+    padding: 30px 15px;
+    overflow-y: auto;
+    background: #102a43;
+    z-index: 10;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #486581;
+    border-radius: 10px;
+}
+
+.sidebar-title {
+    color: #9fb3c8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 0 15px 18px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #d9e2ec;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #486581;
+    color: white;
+}
+
+.sidebar a i {
+    width: 20px;
+}
+
+
+/* =====================================================
+   RIGHT SIDE PAGE AREA
+===================================================== */
+
+.page-area {
+    flex: 1;
+    min-width: 0;
+
+    width: auto;
+    margin-left: 0;
+
+  
+}
+
+
+/* MAIN CONTENT */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+     
+    padding: 40px;
+}
+
+
+/* =====================================================
+   WELCOME AREA
+===================================================== */
+
+.welcome-area {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+  
+ padding-top:30px;
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.welcome-text {
+
+    color: #6C63FF;
+
+    font-size: 14px;
+
+    font-weight: bold;
+     padding-top: 30px;
+
+    margin-bottom: 5px;
+}
+
+.welcome-area h1 {
+
+    font-size: 30px;
+
+    margin-bottom: 5px;
+
+    color: #102a43;
+}
+
+.subtitle {
+
+    color: #627d98;
+}
+
+
+/* Browse button */
+
+
+.browse-btn {
+
+    background: #094884;
+
+    color: white;
+
+    padding: 11px 20px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+.browse-btn:hover {
+
+    background: #07365f;
+
+    color: white;
+}
+
+
+/* =====================================================
+   STAT CARDS
+===================================================== */
+
+.stat-card {
+
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(16, 42, 67, 0.08);
+
+    height: 100%;
+}
+
+.stat-icon {
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+
+    flex-shrink: 0;
+}
+
+.purple {
+
+    background: #eeeaff;
+
+    color: #6C63FF;
+}
+
+.orange {
+
+    background: #fff1df;
+
+    color: #f39c12;
+}
+
+.green {
+
+    background: #e3f8ed;
+
+    color: #16a05d;
+}
+
+.pink {
+
+    background: #ffe8ef;
+
+    color: #e83e8c;
+}
+
+.stat-card p {
+
+    margin-bottom: 4px;
+
+    color: #627d98;
+
+    font-size: 14px;
+}
+
+.stat-card h2 {
+
+    margin: 0;
+
+    font-size: 25px;
+}
+
+.stat-card small {
+
+    color: #16a05d;
+}
+
+
+/* =====================================================
+   COMMON CARD
+===================================================== */
+
+.dashboard-card {
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 5px 20px rgba(16, 42, 67, 0.08);
+
+    width: 100%;
+}
+
+.card-title-area {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.card-title-area h3 {
+
+    font-size: 20px;
+
+    margin-bottom: 4px;
+}
+
+.card-title-area p {
+
+    color: #829ab1;
+
+    font-size: 14px;
+
+    margin: 0;
+}
+
+.card-title-area a {
+
+    color: #6C63FF;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   JOB ITEM
+===================================================== */
+
+.job-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid #e6e9ed;
+
+    min-width: 0;
+}
+
+.job-item:last-child {
+
+    border-bottom: none;
+}
+
+.company-icon {
+
+    width: 50px;
+    height: 50px;
+
+    background: #eef2ff;
+
+    color: #6C63FF;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+
+    flex-shrink: 0;
+}
+
+.job-info {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.job-info h4 {
+
+    font-size: 17px;
+
+    margin-bottom: 5px;
+}
+
+.job-info p {
+
+    color: #627d98;
+
+    font-size: 14px;
+
+    margin-bottom: 7px;
+}
+
+.job-details {
+
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.job-details span {
+
+    color: #829ab1;
+
+    font-size: 13px;
+}
+
+.job-details i {
+
+    color: #6C63FF;
+
+    margin-right: 4px;
+}
+
+
+/* Apply */
+
+.apply-btn {
+
+    border: none;
+
+    background: #094884;
+
+    color: white;
+
+    padding: 9px 15px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+.apply-btn:hover {
+
+    background: #07365f;
+}
+
+
+/* =====================================================
+   QUICK ACTIONS
+===================================================== */
+
+.quick-action {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px 0;
+
+    text-decoration: none;
+
+    color: #102a43;
+
+    border-bottom: 1px solid #edf0f2;
+}
+
+.quick-action:last-child {
+
+    border-bottom: none;
+}
+
+.quick-icon {
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 8px;
+
+    background: #eef2ff;
+
+    color: #6C63FF;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.quick-action div:nth-child(2) {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.quick-action strong {
+
+    display: block;
+
+    font-size: 14px;
+}
+
+.quick-action small {
+
+    color: #829ab1;
+}
+
+
+/* =====================================================
+   PROFILE PROGRESS
+===================================================== */
+
+.profile-card {
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 22px;
+
+    margin-top: 20px;
+
+    box-shadow:
+        0 5px 20px rgba(16, 42, 67, 0.08);
+}
+
+.profile-card h4 {
+
+    font-size: 17px;
+
+    margin-bottom: 5px;
+}
+
+.profile-card p {
+
+    color: #829ab1;
+
+    font-size: 14px;
+}
+
+.progress {
+
+    height: 8px;
+
+    margin: 15px 0;
+
+    background: #e6e9ed;
+}
+
+.progress-bar {
+
+    background: #6C63FF;
+}
+
+.profile-card a {
+
+    color: #6C63FF;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+
+/* FOOTER */
+
+.footer {
+    width: 100%;
+    background: #0f172a;
+    color: white;
+    padding: 50px 7% 20px;
+    margin-top: 0;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-box {
+    flex: 1;
+    min-width: 220px;
+}
+
+.footer-box h3 {
+    margin-bottom: 15px;
+}
+
+.footer-box p,
+.footer-box a {
+    display: block;
+    color: #d1d5db;
+    text-decoration: none;
+    margin: 8px 0;
+}
+
+.footer-box a:hover {
+    color: #60a5fa;
+}
+
+.footer hr {
+    margin: 30px 0 20px;
+    border: 0;
+    border-top: 1px solid #334155;
+}
+
+.copyright {
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   LARGE TABLET
+===================================================== */
+
+@media (max-width: 1200px) {
+
+    .dashboard-main {
+
+        padding: 30px;
+    }
+
+    nav ul {
+
+        gap: 18px;
+    }
+
+    nav ul li a {
+
+        font-size: 14px;
+    }
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 992px) {
+
+    .sidebar {
+
+        width: 210px;
+    }
+
+    .page-area {
+
+        width: calc(auto);
+
+        margin-left: 0;
+    }
+
+    .dashboard-main {
+
+        padding: 25px;
+    }
+
+    .welcome-area {
+
+        align-items: flex-start;
+    }
+
+    .logo {
+
+        font-size: 24px;
+    }
+
+    nav ul {
+
+        gap: 12px;
+    }
+
+    nav ul li a {
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    nav ul {
+        display: none;
+    }
+
+   
+    .dashboard-layout {
+        display: block;
+        padding-top: 0;
+        margin-top: 0;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .page-area {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .dashboard-main {
+        width: 100%;
+        padding: 25px 15px;
+    }
+
+    .welcome-area {
+        display: block;
+    }
+
+    .browse-btn {
+        display: inline-block;
+        margin-top: 15px;
+    }
+
+    .job-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .job-info {
+        width: calc(100% - 65px);
+    }
+
+    .apply-btn {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .footer {
+        padding: 40px 20px 20px;
+    }
+
+    .footer-box {
+        min-width: 100%;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .profile-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .dashboard-main {
+        padding: 20px 12px;
+    }
+
+    .dashboard-card,
+    .stat-card {
+        padding: 18px;
+    }
+
+    .welcome-area h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* =====================================================
+   PREVENT HORIZONTAL OVERFLOW
+===================================================== */
+
+img,
+iframe,
+video {
+
+    max-width: 100%;
+}
+
+.row {
+
+    margin-left: 0;
+    margin-right: 0;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav>
+
+<header>
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <img
+            src="{% static 'home/image/icon.jpg' %}"
+            alt="CareerPoint">
+
+        <span>
+            Career<span>Point</span>
+        </span>
+
+    </div>
+
+
+    <!-- NAV LINKS -->
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/about/">About</a>
+        </li>
+
+        <li>
+            <a href="/postajob/">Post a Job</a>
+        </li>
+
+        <li>
+            <a href="/companies/">Companies</a>
+        </li>
+
+        <li>
+            <a href="/salariguide/">Salari Guide</a>
+        </li>
+
+    </ul>
+
+
+     <!-- PROFILE ICON ONLY -->
+
+        <div class="user-menu">
+
+            <div class="profile-icon">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+        </div>
+
+    </header>
+
+</nav>
+
+
+
+
+<!-- DASHBOARD LAYOUT -->
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-title">MY ACCOUNT</div>
+
+        <a href="/dashboard/" class="active">
+            <i class="fa-solid fa-chart-pie"></i>
+            Dashboard
+        </a>
+
+        <a href="/profile/">
+            <i class="fa-regular fa-user"></i>
+            My Profile
+        </a>
+
+        <a href="/application/">
+            <i class="fa-solid fa-file-lines"></i>
+            My Applications
+        </a>
+
+        <a href="/saved/">
+            <i class="fa-regular fa-bookmark"></i>
+            Saved Jobs
+        </a>
+
+        <a href="/logout/">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </aside>
+
+    <!-- =================================================
+         RIGHT SIDE
+    ================================================== -->
+
+    <div class="page-area">
+
+
+        <!-- =================================================
+             DASHBOARD MAIN
+        ================================================== -->
+
+        <main class="dashboard-main">
+
+
+            <!-- WELCOME -->
+
+            <div class="welcome-area">
+
+                <div>
+
+                    <p class="welcome-text">
+                        WELCOME BACK 👋
+                    </p>
+
+                    <h1>
+                        User Dashboard
+                    </h1>
+
+                    <p class="subtitle">
+                        Manage your job search and track your applications.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="/"
+                    class="browse-btn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Browse Jobs
+
+                </a>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="row g-4 mb-4">
+
+
+                <!-- APPLICATIONS -->
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+
+                            <i class="fa-solid fa-file-lines"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>Total Applications</p>
+
+                            <h2>12</h2>
+
+                            <small>
+                                2 this week
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SAVED -->
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+
+                            <i class="fa-regular fa-bookmark"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>Saved Jobs</p>
+
+                            <h2>08</h2>
+
+                            <small>
+                                Jobs saved
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INTERVIEWS -->
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+
+                            <i class="fa-solid fa-calendar-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>Interviews</p>
+
+                            <h2>03</h2>
+
+                            <small>
+                                Upcoming
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE -->
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon pink">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>Profile</p>
+
+                            <h2>85%</h2>
+
+                            <small>
+                                Completed
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 JOBS + QUICK ACTION
+            ================================================== -->
+
+            <div class="row g-4">
+
+
+                <!-- RECOMMENDED JOBS -->
+
+                <div class="col-lg-8">
+
+                    <div class="dashboard-card">
+
+
+                        <div class="card-title-area">
+
+                            <div>
+
+                                <h3>
+                                    Recommended Jobs
+                                </h3>
+
+                                <p>
+                                    Jobs that may match your profile
+                                </p>
+
+                            </div>
+
+
+                            <a href="/">
+                                View All
+                            </a>
+
+                        </div>
+
+
+
+                        <!-- JOB 1 -->
+
+                        <div class="job-item">
+
+
+                            <div class="company-icon">
+
+                                <i class="fa-solid fa-code"></i>
+
+                            </div>
+
+
+                            <div class="job-info">
+
+                                <h4>
+                                    Frontend Developer
+                                </h4>
+
+                                <p>
+                                    <i class="fa-regular fa-building"></i>
+                                    Tech Solutions
+                                </p>
+
+
+                                <div class="job-details">
+
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        Delhi
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-money-bill"></i>
+                                        ₹4-6 LPA
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <button
+                                class="apply-btn"
+                                onclick="applyJob('Frontend Developer')">
+
+                                Apply
+
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- JOB 2 -->
+
+                        <div class="job-item">
+
+
+                            <div class="company-icon">
+
+                                <i class="fa-brands fa-python"></i>
+
+                            </div>
+
+
+                            <div class="job-info">
+
+                                <h4>
+                                    Backend Developer
+                                </h4>
+
+                                <p>
+                                    <i class="fa-regular fa-building"></i>
+                                    CodeTech Pvt. Ltd.
+                                </p>
+
+
+                                <div class="job-details">
+
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        Pune
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-money-bill"></i>
+                                        ₹5-8 LPA
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <button
+                                class="apply-btn"
+                                onclick="applyJob('Backend Developer')">
+
+                                Apply
+
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- JOB 3 -->
+
+                        <div class="job-item">
+
+
+                            <div class="company-icon">
+
+                                <i class="fa-solid fa-palette"></i>
+
+                            </div>
+
+
+                            <div class="job-info">
+
+                                <h4>
+                                    UI/UX Designer
+                                </h4>
+
+                                <p>
+                                    <i class="fa-regular fa-building"></i>
+                                    Creative Studio
+                                </p>
+
+
+                                <div class="job-details">
+
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        Mumbai
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-money-bill"></i>
+                                        ₹4-7 LPA
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <button
+                                class="apply-btn"
+                                onclick="applyJob('UI/UX Designer')">
+
+                                Apply
+
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     QUICK ACTIONS
+                ================================================== -->
+
+                <div class="col-lg-4">
+
+                    <div class="dashboard-card">
+
+
+                        <div class="card-title-area">
+
+                            <div>
+
+                                <h3>
+                                    Quick Actions
+                                </h3>
+
+                                <p>
+                                    Manage your account
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <a
+                            href="/profile/"
+                            class="quick-action">
+
+                            <div class="quick-icon">
+
+                                <i class="fa-regular fa-user"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Update Profile
+                                </strong>
+
+                                <small>
+                                    Keep your profile updated
+                                </small>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </a>
+
+
+
+                        <a
+                            href="/application/"
+                            class="quick-action">
+
+                            <div class="quick-icon">
+
+                                <i class="fa-solid fa-file-lines"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    My Applications
+                                </strong>
+
+                                <small>
+                                    Track your applications
+                                </small>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </a>
+
+
+
+                        <a
+                            href="/saved/"
+                            class="quick-action">
+
+                            <div class="quick-icon">
+
+                                <i class="fa-regular fa-bookmark"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Saved Jobs
+                                </strong>
+
+                                <small>
+                                    View saved opportunities
+                                </small>
+
+                            </div>
+
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </a>
+
+
+                    </div>
+
+
+
+                    <!-- PROFILE COMPLETION -->
+
+                    <div class="profile-card">
+
+                        <h4>
+                            Complete Your Profile
+                        </h4>
+
+                        <p>
+                            85% completed
+                        </p>
+
+
+                        <div class="progress">
+
+                            <div
+                                class="progress-bar"
+                                style="width:85%;">
+
+                            </div>
+
+                        </div>
+
+
+                        <a href="/profile/">
+
+                            Complete Profile →
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </main>
+
+    </div>
+</div>
+       <!-- FULL WIDTH FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>CareerPoint</h3>
+            <p>Find opportunities and build your career.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/companies/">Companies</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>Connect with CareerPoint for career opportunities.</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        © 2026 CareerPoint. All rights reserved.
+    </p>
+
+</footer>
+
+
+
+
+<!-- =====================================================
+     BOOTSTRAP JS
+===================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   USER DROPDOWN
+===================================================== */
+
+function toggleUserMenu() {
+
+    const dropdown =
+        document.getElementById("userDropdown");
+
+    dropdown.classList.toggle("show");
+
+}
+
+
+/* Close dropdown when clicking outside */
+
+document.addEventListener("click", function(event) {
+
+    const userMenu =
+        document.querySelector(".user-menu");
+
+    const dropdown =
+        document.getElementById("userDropdown");
+
+
+    if (
+        userMenu &&
+        !userMenu.contains(event.target)
+    ) {
+
+        dropdown.classList.remove("show");
+
+    }
+
+});
+
+
+/* =====================================================
+   APPLY JOB
+===================================================== */
+
+function applyJob(jobName) {
+
+    window.location.href = "/applyjob/";
+
+}
+
+
+
+
+
+
+
+</script>
+
+
+</body>
+
+</html>

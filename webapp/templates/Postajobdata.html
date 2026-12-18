@@ -1,0 +1,33 @@
+<html>
+    <body>
+        <h1>All Post Job</h1>
+        <table border="1">
+            <tr>
+                <th>Jobdetail</th>
+                <th>Location</th>
+                <th>Minsalari</th>
+                <th>Maxsalari</th>
+                <th>Description</th>
+                <th>Company</th>
+                <th>Companywebsite</th>
+           
+            </tr>
+            {% for data in student %}
+            <tr>
+               <th>{{data.jobdetail}}</th>
+               <th>{{data.location}}</th>
+               <th>{{data.minsalari}}</th>
+               <th>{{data.maxsalari}}</th>
+               <th>{{data.description}}</th>
+               <th>{{data.company}}</th>
+               <th>{{data.companywebsite}}</th>
+               
+            </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>
+
+
+
+ 

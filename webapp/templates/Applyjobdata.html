@@ -1,0 +1,37 @@
+<html>
+    <body>
+        <h1>All Apply Job</h1>
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>MobileNumber</th>
+                <th>Location</th>
+                <th>Jobrole</th>
+                <th>Position</th>
+                <th>Technology</th>
+                <th>Experience</th>
+                <th>Exceptsalari</th>
+           
+            </tr>
+            {% for data in student %}
+            <tr>
+               <th>{{data.name}}</th>
+               <th>{{data.email}}</th>
+               <th>{{data.mobilenumber}}</th>
+               <th>{{data.location}}</th>
+               <th>{{data.jobrole}}</th>
+               <th>{{data.position}}</th>
+               <th>{{data.technology}}</th>
+               <th>{{data.experience}}</th>
+               <th>{{data.exceptsalari}}</th>
+               
+            </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>
+
+
+
+ 

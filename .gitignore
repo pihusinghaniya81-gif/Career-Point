@@ -1,0 +1,18 @@
+# Database
+db.sqlite3
+db.sqlite3-journal
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Secret files
+.env
+
+# Django
+*.log

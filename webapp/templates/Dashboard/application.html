@@ -1,0 +1,1699 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications - CareerPoint</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background: #f5f8fc;
+    color: #333;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+nav {
+    width: 100%;
+    height: 80px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+}
+
+header {
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 8%;
+
+    background: #8bb6dd;
+
+    box-shadow: 0 5px 10px #0077B6;
+}
+
+
+/* LOGO */
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #094884;
+}
+
+
+/* NAV LINKS */
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+
+    font-size: 17px;
+
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #094884;
+}
+
+
+/* USER ICON */
+
+.user-menu {
+    display: flex;
+    align-items: center;
+}
+
+.profile-icon {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 50%;
+
+    background: #094884;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+
+/* MAIN LAYOUT */
+
+.dashboard-layout {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    padding-top: 0px;
+    margin-top: 80px;
+   
+}
+/* SIDEBAR */
+
+.sidebar {
+     position: sticky;
+    top: auto;
+    align-self: stretch;
+    flex: 0 0 240px;
+    width: 240px;
+    height: auto;
+    padding: 30px 15px;
+    overflow-y: visible;
+    background: #102a43;
+    z-index: 10;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #486581;
+    border-radius: 10px;
+}
+
+.sidebar-title {
+    color: #9fb3c8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 0 15px 18px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #d9e2ec;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #486581;
+    color: white;
+}
+
+.sidebar a i {
+    width: 20px;
+}
+
+
+/* =====================================================
+   PAGE AREA
+===================================================== */
+
+.page-area {
+   flex: 1;
+   min-width: 0;
+   width: auto;
+   margin-left: 0;
+}
+
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.application-main {
+    width: 100%;
+    min-width: 0;
+  padding: 40px;
+}
+
+
+/* =====================================================
+   PAGE TITLE
+===================================================== */
+
+.page-title {
+    margin-bottom: 25px;
+}
+
+.page-title h2 {
+    color: #094884;
+
+    font-weight: bold;
+
+    margin-bottom: 5px;
+}
+
+.page-title p {
+    color: #777;
+}
+
+
+/* =====================================================
+   STAT CARDS
+===================================================== */
+
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 100%;
+}
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #eaf3fb;
+
+    color: #094884;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+}
+
+.stat-card h3 {
+    margin: 0;
+
+    color: #094884;
+
+    font-weight: bold;
+}
+
+.stat-card p {
+    margin: 3px 0 0;
+
+    color: #777;
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+.filter-box {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+
+    margin-top: 25px;
+
+    margin-bottom: 25px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #777;
+
+    z-index: 2;
+}
+
+.search-box input {
+    padding-left: 42px;
+
+    height: 45px;
+
+    border-radius: 8px;
+}
+
+.filter-buttons {
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    border: 1px solid #094884;
+
+    background: white;
+
+    color: #094884;
+
+    padding: 8px 16px;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #094884;
+
+    color: white;
+}
+
+
+/* =====================================================
+   APPLICATION CARD
+===================================================== */
+
+.application-card {
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 22px;
+
+    margin-bottom: 18px;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+
+    transition: 0.3s;
+}
+
+.application-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+}
+
+
+/* JOB INFO */
+
+.job-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+}
+
+.company-icon {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #eaf3fb;
+
+    color: #094884;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+}
+
+.job-info h5 {
+    margin: 0 0 5px;
+
+    color: #333;
+
+    font-weight: bold;
+}
+
+.job-info p {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+
+/* STATUS */
+
+.status {
+    display: inline-block;
+
+    padding: 6px 13px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+.status-applied {
+    background: #eaf3fb;
+
+    color: #094884;
+}
+
+.status-interview {
+    background: #fff3cd;
+
+    color: #856404;
+}
+
+.status-rejected {
+    background: #f8d7da;
+
+    color: #842029;
+}
+
+
+/* DETAILS */
+
+.application-details {
+    border-top: 1px solid #eee;
+
+    margin-top: 18px;
+
+    padding-top: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    flex-wrap: wrap;
+}
+
+.detail {
+    color: #777;
+
+    font-size: 14px;
+}
+
+.detail i {
+    color: #094884;
+
+    margin-right: 5px;
+}
+
+
+/* VIEW BUTTON */
+
+.view-btn {
+    background: #094884;
+
+    color: white;
+
+    border: none;
+
+    padding: 8px 16px;
+
+    border-radius: 7px;
+
+    text-decoration: none;
+
+    display: inline-block;
+}
+
+.view-btn:hover {
+    background: #063662;
+
+    color: white;
+}
+
+
+/* NO RESULT */
+
+.no-result {
+    display: none;
+
+    background: white;
+
+    text-align: center;
+
+    padding: 50px 20px;
+
+    border-radius: 15px;
+
+    color: #777;
+}
+
+.no-result i {
+    font-size: 45px;
+
+    color: #8bb6dd;
+
+    margin-bottom: 15px;
+}
+
+
+
+/* FOOTER */
+
+.footer {
+    width: 100%;
+    position: relative;
+    background: #0f172a;
+    color: white;
+    padding: 50px 7% 20px;
+    margin: 0;
+    clear: both;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-box {
+    flex: 1;
+    min-width: 220px;
+}
+
+.footer-box h3 {
+    margin-bottom: 15px;
+}
+
+.footer-box p,
+.footer-box a {
+    display: block;
+    color: #d1d5db;
+    text-decoration: none;
+    margin: 8px 0;
+}
+
+.footer-box a:hover {
+    color: #60a5fa;
+}
+
+.footer hr {
+    margin: 30px 0 20px;
+    border: 0;
+    border-top: 1px solid #334155;
+}
+
+.copyright {
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   LARGE TABLET
+===================================================== */
+
+@media (max-width: 1200px) {
+
+    .dashboard-main {
+
+        padding: 30px;
+    }
+
+    nav ul {
+
+        gap: 18px;
+    }
+
+    nav ul li a {
+
+        font-size: 14px;
+    }
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 992px) {
+
+    .sidebar {
+        flex: 0 0 210px;
+        width: 210px;
+    }
+
+    .page-area {
+
+        width: calc(auto);
+
+        margin-left: 0;
+    }
+
+    .dashboard-main {
+
+        padding: 25px;
+    }
+
+    .welcome-area {
+
+        align-items: flex-start;
+    }
+
+    .logo {
+
+        font-size: 24px;
+    }
+
+    nav ul {
+
+        gap: 12px;
+    }
+
+    nav ul li a {
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    nav ul {
+        display: none;
+    }
+
+   
+    .dashboard-layout {
+        display: block;
+        padding-top: 0;
+        margin-top: 0;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .page-area {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .dashboard-main {
+        width: 100%;
+        padding: 25px 15px;
+    }
+
+    .welcome-area {
+        display: block;
+    }
+
+    .browse-btn {
+        display: inline-block;
+        margin-top: 15px;
+    }
+
+    .job-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .job-info {
+        width: calc(100% - 65px);
+    }
+
+    .apply-btn {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .footer {
+        padding: 40px 20px 20px;
+    }
+
+    .footer-box {
+        min-width: 100%;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .profile-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .dashboard-main {
+        padding: 20px 12px;
+    }
+
+    .dashboard-card,
+    .stat-card {
+        padding: 18px;
+    }
+
+    .welcome-area h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* =====================================================
+   PREVENT HORIZONTAL OVERFLOW
+===================================================== */
+
+img,
+iframe,
+video {
+
+    max-width: 100%;
+}
+
+.row {
+
+    margin-left: 0;
+    margin-right: 0;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav>
+
+    <header>
+
+        <!-- LOGO -->
+
+        <div class="logo d-flex align-items-center"
+             style="gap:15px;">
+
+            <img src="{% static 'home/image/icon.jpg' %}"
+                 style="height:45px; width:45px;"
+                 alt="CareerPoint Logo">
+
+            <span>
+                Career<span>Point</span>
+            </span>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <ul>
+
+            <li>
+                <a href="/">Home</a>
+            </li>
+
+            <li>
+                <a href="/about">About</a>
+            </li>
+
+            <li>
+                <a href="/postajob">Post a Job</a>
+            </li>
+
+            <li>
+                <a href="/companies">Companies</a>
+            </li>
+
+            <li>
+                <a href="/salariguide">Salari Guide</a>
+            </li>
+
+        </ul>
+
+
+        <!-- PROFILE ICON ONLY -->
+
+        <div class="user-menu">
+
+            <div class="profile-icon">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+        </div>
+
+    </header>
+
+</nav>
+
+
+
+<!-- =====================================================
+     DASHBOARD LAYOUT
+===================================================== -->
+
+<div class="dashboard-layout">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+            MY ACCOUNT
+        </div>
+
+
+        <a href="/dashboard/">
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="/profile/">
+
+            <i class="fa-regular fa-user"></i>
+
+            My Profile
+
+        </a>
+
+
+        <!-- ACTIVE -->
+
+        <a href="/application/"
+           class="active">
+
+            <i class="fa-solid fa-file-lines"></i>
+
+            My Applications
+
+        </a>
+
+
+        <a href="/saved/">
+
+            <i class="fa-regular fa-bookmark"></i>
+
+            Saved Jobs
+
+        </a>
+
+
+        <a href="/logout/">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         PAGE AREA
+    ================================================== -->
+
+    <div class="page-area">
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="application-main">
+
+
+            <!-- PAGE TITLE -->
+
+            <div class="page-title">
+
+                <h2>
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                    My Applications
+
+                </h2>
+
+                <p>
+                    Track and manage your job applications.
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="row g-4">
+
+
+                <!-- TOTAL -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-file-lines"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>12</h3>
+
+                            <p>Total Applications</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- APPLIED -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>07</h3>
+
+                            <p>Applied</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INTERVIEW -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-calendar-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>03</h3>
+
+                            <p>Interview</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REJECTED -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-circle-xmark"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>02</h3>
+
+                            <p>Rejected</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FILTER
+            ================================================== -->
+
+            <div class="filter-box">
+
+                <div class="row align-items-center">
+
+
+                    <!-- SEARCH -->
+
+                    <div class="col-lg-5">
+
+                        <div class="search-box">
+
+                            <i class="fa-solid fa-search"></i>
+
+                            <input type="text"
+                                   id="searchInput"
+                                   class="form-control"
+                                   placeholder="Search job or company...">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FILTER BUTTONS -->
+
+                    <div class="col-lg-7">
+
+                        <div class="filter-buttons">
+
+                            <button class="filter-btn active"
+                                    onclick="filterApplications('all', this)">
+
+                                All
+
+                            </button>
+
+
+                            <button class="filter-btn"
+                                    onclick="filterApplications('applied', this)">
+
+                                Applied
+
+                            </button>
+
+
+                            <button class="filter-btn"
+                                    onclick="filterApplications('interview', this)">
+
+                                Interview
+
+                            </button>
+
+
+                            <button class="filter-btn"
+                                    onclick="filterApplications('rejected', this)">
+
+                                Rejected
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 APPLICATION LIST
+            ================================================== -->
+
+            <div id="applicationList">
+
+
+                <!-- APPLICATION 1 -->
+
+                <div class="application-card"
+                     data-status="applied">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-8">
+
+                            <div class="job-info">
+
+                                <div class="company-icon">
+
+                                    <i class="fa-solid fa-code"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h5>
+                                        Frontend Developer
+                                    </h5>
+
+                                    <p>
+                                        Tech Solutions Pvt. Ltd.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                            <span class="status status-applied">
+                                Applied
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="application-details">
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Delhi
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-calendar"></i>
+
+                            Applied: 10 Sep 2026
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-money-bill"></i>
+
+                            ₹4 - 6 LPA
+
+                        </div>
+
+
+                        <a href="#"
+                           class="view-btn ms-md-auto">
+
+                            View Details
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- APPLICATION 2 -->
+
+                <div class="application-card"
+                     data-status="applied">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-8">
+
+                            <div class="job-info">
+
+                                <div class="company-icon">
+
+                                    <i class="fa-solid fa-database"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h5>
+                                        Backend Developer
+                                    </h5>
+
+                                    <p>
+                                        Digital Technologies
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                            <span class="status status-applied">
+                                Applied
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="application-details">
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Pune
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-calendar"></i>
+
+                            Applied: 01 Sep 2026
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-money-bill"></i>
+
+                            ₹5 - 7 LPA
+
+                        </div>
+
+
+                        <a href="#"
+                           class="view-btn ms-md-auto">
+
+                            View Details
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- APPLICATION 3 -->
+
+                <div class="application-card"
+                     data-status="rejected">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-8">
+
+                            <div class="job-info">
+
+                                <div class="company-icon">
+
+                                    <i class="fa-solid fa-palette"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h5>
+                                        UI/UX Designer
+                                    </h5>
+
+                                    <p>
+                                        Creative Design Studio
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                            <span class="status status-rejected">
+                                Rejected
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="application-details">
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Hyderabad
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-calendar"></i>
+
+                            Applied: 25 Aug 2026
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-money-bill"></i>
+
+                            ₹3 - 5 LPA
+
+                        </div>
+
+
+                        <a href="#"
+                           class="view-btn ms-md-auto">
+
+                            View Details
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- APPLICATION 4 -->
+
+                <div class="application-card"
+                     data-status="interview">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-8">
+
+                            <div class="job-info">
+
+                                <div class="company-icon">
+
+                                    <i class="fa-solid fa-laptop-code"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h5>
+                                        Web Developer
+                                    </h5>
+
+                                    <p>
+                                        WebTech India
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                            <span class="status status-interview">
+                                Interview
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="application-details">
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Noida
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-calendar"></i>
+
+                            Applied: 20 Aug 2026
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <i class="fa-solid fa-money-bill"></i>
+
+                            ₹3 - 5 LPA
+
+                        </div>
+
+
+                        <a href="#"
+                           class="view-btn ms-md-auto">
+
+                            View Details
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- NO RESULT -->
+
+            <div class="no-result"
+                 id="noResult">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                <h4>No Applications Found</h4>
+
+                <p>
+                    No application matches your search.
+                </p>
+
+            </div>
+
+
+        </main>
+
+    </div>
+</div>
+        <!-- FULL WIDTH FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>CareerPoint</h3>
+            <p>Find opportunities and build your career.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/companies/">Companies</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>Connect with CareerPoint for career opportunities.</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        © 2026 CareerPoint. All rights reserved.
+    </p>
+
+</footer>
+
+
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+let currentFilter = "all";
+
+
+function filterApplications(status, button) {
+
+    currentFilter = status;
+
+
+    document
+        .querySelectorAll(".filter-btn")
+        .forEach(function(btn) {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+
+    applyFilters();
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+document
+    .getElementById("searchInput")
+    .addEventListener("input", function() {
+
+        applyFilters();
+
+    });
+
+
+/* =====================================================
+   APPLY FILTERS
+===================================================== */
+
+function applyFilters() {
+
+    const searchText =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+
+    const cards =
+        document.querySelectorAll(".application-card");
+
+
+    let visibleCount = 0;
+
+
+    cards.forEach(function(card) {
+
+        const status =
+            card.getAttribute("data-status");
+
+
+        const text =
+            card.innerText.toLowerCase();
+
+
+        const statusMatch =
+            currentFilter === "all" ||
+            status === currentFilter;
+
+
+        const searchMatch =
+            text.includes(searchText);
+
+
+        if (statusMatch && searchMatch) {
+
+            card.style.display = "block";
+
+            visibleCount++;
+
+        }
+
+        else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+
+    const noResult =
+        document.getElementById("noResult");
+
+
+    if (visibleCount === 0) {
+
+        noResult.style.display = "block";
+
+    }
+
+    else {
+
+        noResult.style.display = "none";
+
+    }
+
+}
+
+</script>
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+</html>

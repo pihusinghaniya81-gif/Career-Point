@@ -1,0 +1,291 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+       * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f7f9fc;
+        }
+
+        header {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+             background:#8bb6dd;
+            box-shadow: 0 5px 10px #0077B6;
+            position: sticky;
+            top: 0px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #6C63FF;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+           
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            transition: .3s;
+           
+        }
+
+        nav ul li a:hover {
+            color: #6C63FF;
+        }
+
+        .btns {
+            display: flex;
+            gap: 15px;
+          
+        }
+
+        button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .login {
+            background: transparent;
+            border: 3px solid #094884;
+            color: #094884;
+        }
+
+        .signup{
+            background: #094884;
+            color: white;
+        }
+
+        .logo span{
+            color:#094884;
+        }
+
+.footer{
+    background:#0f172a;
+    color:white;
+    padding:60px 10% 20px;
+   
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-top:80px; 
+}
+
+.footer-box{
+    flex:1;
+    min-width:220px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+}
+
+.footer-box p,
+.footer-box a{
+    display:block;
+    color:#d1d5db;
+    text-decoration:none;
+    margin:8px 0;
+}
+
+.footer-box a:hover{
+    color:#60a5fa;
+}
+
+.footer hr{
+    margin:30px 0 20px;
+    border:0;
+    border-top:1px solid #334155;
+}
+
+.copyright{
+    text-align:center;
+    color:#cbd5e1;
+}
+.about{
+    height: 100px;
+    width: 100%;
+    text-align: center;
+    font-style: italic;
+    align-items: center;
+    color: white;
+}
+  .about.A{
+  margin-top:50px;
+  }
+    </style>
+</head>
+<body>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+        <!---------Nav Bar----------->
+        <nav class="fixed-top">
+        <div class="row">
+            <div class="col-sm-12 p-0">
+                <header>
+
+                   <div class="logo d-flex align-items-center" style="margin-left: -30px !important; gap: 15px;">
+                    <img src="{% static 'home/image/icon.jpg' %}" style="height: 45px; width: 45px;">
+
+                <span>Career<span>Point</span></span>
+</div>
+                 
+ <nav>
+                        <ul>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/about">About</a></li>
+                            <li><a href="/postajob">Post a Job</a></li>
+                            <li><a href="/companies">Companies</a></li>
+                            <li><a href="/salariguide">Salari Guide</a></li>
+                        </ul>
+                    </nav>
+
+                 
+
+
+                </header>
+            </div>
+        </div>
+        </nav>
+        <!------about------->
+ <div class="about">
+            <h2 class="A">ABOUT US</h2>
+        </div>
+<section class="container my-5">
+    <div class="row align-items-center">
+
+        <div class="col-lg-6">
+            <img src="{% static 'home/image/job.jpg' %}" class="img-fluid rounded" alt="About">
+        </div>
+
+        <div class="col-lg-6">
+           <h3><b>Connecting Talent With Opportunity</b></h3>
+            <p>
+                Career Hub is an online job portal that connects job seekers with top companies. 
+                Our platform helps users find full-time, part-time, and remote jobs quickly and easily.
+            </p>
+
+            <p>
+                Employers can post job vacancies, while job seekers can search jobs, explore companies,
+                and apply online with ease.
+            </p>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <i class="fa-solid fa-briefcase h2"></i>
+                    <h5 class="fw-bold">For Job Seekers</h5>
+                    <p class="text-muted">Find the right job that 
+                        matches your skills and 
+                        passion...
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fa-solid fa-user-group h2"></i>
+                    <h5 class="fw-bold">For Employers</h5>
+                    <p class="text-muted">Post jobs and discover 
+                        talented candidates quickly..
+                    </p>
+                </div>
+                <div class="col-md-4">
+                   <i class="fa-solid fa-shield h2"></i>
+                    <h5 class="fw-bold">Trusted Platform</h5>
+                    <p class="text-muted">We ensure a safe and reliable experience
+                        for everyone....
+                    </p>
+                </div>
+            </div>
+            <button class="btn btn-primary">Learn More</button>
+        </div>
+
+    </div>
+</section>
+
+
+
+  <!--footer-->
+        <footer class="footer mt-5">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>Career Point</h3>
+            <p>Advertise Your jobs millions of monthly users and search 15.8
+                millions CVs in our database.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#About">About</a>
+            <a href="#job">Job</a>
+            <a href="#Salari Guide">Salari Guide</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>📧 support@career.com</p>
+            <p>📞 +91 98765 43210</p>
+            <p>📍 India</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Follow Us</h3>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">YouTube</a>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        © 2026 Career Point. All Rights Reserved.
+    </p>
+
+</footer>
+         </div>
+
+  
+</body>
+</html>

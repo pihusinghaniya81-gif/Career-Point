@@ -1,0 +1,449 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f7f9fc;
+    }
+
+    header {
+      width: 100%;
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8%;
+      background: #8bb6dd;
+      box-shadow: 0 5px 10px #0077B6;
+      position: sticky;
+      top: 0px;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #6C63FF;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 35px;
+
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 18px;
+      transition: .3s;
+
+    }
+
+    nav ul li a:hover {
+      color: #6C63FF;
+    }
+
+    .btns {
+      display: flex;
+      gap: 15px;
+
+    }
+
+    button {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .login {
+      background: transparent;
+      border: 3px solid;
+      color: #094884;
+    }
+
+    .signup {
+      background: #094884;
+      color: white;
+    }
+
+    .logo span {
+      color: #094884;
+    }
+
+    .container-fluid {
+      height: 200px;
+      background-color: black;
+
+    }
+
+    .search-job {
+      width: 80%;
+      height: 70%;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+      border-radius: 10px;
+      margin-top: 15px;
+      overflow: hidden;
+
+    }
+
+    .search-job input {
+      border: none;
+      outline: none;
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+    }
+
+
+
+    h3 {
+      color: white;
+    }
+
+    .footer {
+      width: 100%;
+      background: #0f172a;
+      color: white;
+      padding: 60px 10% 20px;
+
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+        margin-top:80px;
+    }
+
+    .footer-box {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .footer-box h3 {
+      margin-bottom: 15px;
+    }
+
+    .footer-box p,
+    .footer-box a {
+      display: block;
+      color: #d1d5db;
+      text-decoration: none;
+      margin: 8px 0;
+    }
+
+    .footer-box a:hover {
+      color: #60a5fa;
+    }
+
+    .footer hr {
+      margin: 30px 0 20px;
+      border: 0;
+      border-top: 1px solid #334155;
+    }
+
+    .copyright {
+      text-align: center;
+      color: #cbd5e1;
+    }
+
+    .card-body {
+      border: none;
+      height: 230px;
+      transition: 0.4s;
+    }
+
+    .card-body:hover {
+      transform: 2s;
+      box-shadow: 5px 5px 5px #6C63FF;
+    }
+
+    .container-job {
+      margin-top: 20px !important;
+    }
+
+    .search-container {
+      margin-top: 80px !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-filter {
+      transition: 0.4s;
+    }
+
+    .card-filter:hover {
+      transform: 2s;
+      box-shadow: 0 0px 10px 6px #6C63FF
+    }
+  </style>
+</head>
+
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <div class="container-fluid">
+    <!--------nav bar--------->
+    <nav class="fixed-top">
+      <div class="row">
+        <div class="col-sm-12 p-0">
+          <header>
+
+            <div class="logo d-flex align-items-center" style="margin-left: -30px !important; gap: 15px;">
+                    <img src="{% static 'home/image/icon.jpg' %}" style="height: 45px; width: 45px;">
+
+                <span>Career<span>Point</span></span>
+</div>
+                 
+
+            <nav>
+              <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/postajob"> Post a Job</a></li>
+                <li><a href="/companies">Companies</a></li>
+                <li><a href="/salariguide">Salary Guide</a></li>
+              </ul>
+            </nav>
+
+          
+
+
+          </header>
+        </div>
+      </div>
+    </nav>
+    <!--------search bar-------->
+
+    <div class="row search-container">
+      <div class="col-sm-4 ">
+        <h3>
+          <p class="text ms-5 mt-4 "><b>Find Your Next Job</b></p>
+        </h3>
+      </div>
+      <div class="col-sm-8">
+        <div class="search-job ">
+
+          <i class="fa-solid fa-magnifying-glass ms-3"></i><input type="text text-center"
+            placeholder="Job title or company...">
+          <i class="fa-solid fa-location-dot ms-3"></i> <input type="text" class="ms-3 p-2"
+            placeholder="City or Remote">
+
+          <button class="btn btn-primary ms-5 rounded-5" type="submit">Your Job</button>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!--------filter---------->
+
+
+    <div class="container container-job">
+      <div class="row">
+
+
+        <div class="col-lg-3 mt-5">
+          <div class="card-filter p-3">
+            <div class="d-flex justify-content-between ">
+              <h5>Filters</h5>
+              <h6 class="text-secondary">Clear All</h6>
+            </div>
+            <hr>
+
+            <h6>Job Type</h6>
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox">
+              <label class="form-check-label">Full Time (842)</label>
+            </div>
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox">
+              <label class="form-check-label">Part Time (120)</label>
+            </div>
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox">
+              <label class="form-check-label">Remote (340)</label>
+            </div>
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox">
+              <label class="form-check-label">Contract (54)</label>
+            </div>
+            <hr>
+            <h6>Experience Level</h6>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox">
+              <label class="form-check-label">Entry Level</label>
+            </div>
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox">
+              <label class="form-check-label">Mid Level</label>
+            </div>
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox">
+              <label class="form-check-label">Senior Level</label>
+            </div>
+            <hr>
+            <h6>Min Salary Target</h6>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox">
+              <label class="form-check-label"><i class="fa-solid fa-dollar-sign"></i>130,000</label>
+            </div>
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox">
+              <label class="form-check-label"><i class="fa-solid fa-dollar-sign"></i>220,000</label>
+            </div>
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox">
+              <label class="form-check-label"><i class="fa-solid fa-dollar-sign"></i>430,000</label>
+            </div>
+
+          </div>
+        </div>
+
+        <!------job-------->
+
+        <div class="col-lg-9 mt-5 flex">
+          <div class="card mt-5">
+            <div class="card-body">
+              <h5 class="card-title ms-4 mt-3 text-primary fw-bold">Senior Frontend Developer(React)</h5>
+              <p class="card-text ms-4"><i class="fa-solid fa-mobile"></i>MedStack Crop . <i
+                  class="fa-solid fa-location-dot ms-3 text-muted"></i>
+                Chica,IL(Hybrid Available) . <i class="fa-regular fa-clock"></i> 2hours ago</p>
+              <span> <button type="button" class="btn btn-outline-primary">React</button>
+                <button type="button" class="btn btn-outline-primary">TypeScript</button>
+                <button type="button" class="btn btn-outline-primary">Tailwind</button>
+              </span>
+              <div class="card-header float-end bg-transparent border border-0">
+                <h5> <i class="fa-solid fa-dollar-sign "></i>130,000- <i class="fa-solid fa-dollar-sign"></i>160,000
+                </h5>
+                <h6 class="text-muted">Yearly Salary</h6>
+                <a href="/applyjob" class="btn btn-primary ">Apply Now</a>
+
+              </div>
+            </div>
+          </div>
+          <div class="card mt-5">
+            <div class="card-body">
+              <h5 class="card-title ms-4 mt-3 text-primary fw-bold">UI Designer & Web Developer</h5>
+              <p class="card-text ms-4"><i class="fa-solid fa-mobile"></i>FlowState studio . <i
+                  class="fa-solid fa-location-dot ms-3 text-muted"></i>
+                San Francisco,CA . <i class="fa-regular fa-clock"></i> 1day ago</p>
+              <span> <button type="button1" class="btn btn-outline-primary">Figma</button>
+                <button type="button1" class="btn btn-outline-primary">Bootstrap</button>
+                <button type="button1" class="btn btn-outline-primary">UI/UX</button>
+              </span>
+              <div class="card-header float-end bg-transparent border border-0">
+                <h5> <i class="fa-solid fa-dollar-sign "></i>95,000- <i class="fa-solid fa-dollar-sign"></i>115,000
+                </h5>
+                <h6 class="text-muted">Yearly Salary</h6>
+                <a href="/applyjob" class="btn btn-primary ">Apply Now</a>
+
+              </div>
+            </div>
+          </div>
+          <div class="card mt-5">
+            <div class="card-body">
+              <h5 class="card-title ms-4 mt-3 text-primary fw-bold">Frontend Web Intern</h5>
+              <p class="card-text ms-4"><i class="fa-solid fa-mobile"></i>Nova Venutures . <i
+                  class="fa-solid fa-location-dot ms-3 text-muted"></i>
+                New York,NY . <i class="fa-regular fa-clock"></i> 2day ago</p>
+              <span> <button type="button" class="btn btn-outline-primary">HTML5/CSS5</button>
+                <button type="button" class="btn btn-outline-primary">javascript</button>
+              </span>
+              <div class="card-header float-end bg-transparent border border-0">
+                <h5> <i class="fa-solid fa-dollar-sign "></i>130,000- <i class="fa-solid fa-dollar-sign"></i>160,000
+                </h5>
+                <h6 class="text-muted">Yearly Salary</h6>
+                <a href="/applyjob" class="btn btn-primary ">Apply Now</a>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!----------footer----------->
+
+    <footer class="footer mt-5">
+
+      <div class="footer-container">
+
+        <div class="footer-box">
+          <h3>Career Point</h3>
+          <p>Advertise Your jobs millions of monthly users and search 15.8
+            millions CVs in our database.
+          </p>
+        </div>
+
+        <div class="footer-box">
+          <h3>Quick Links</h3>
+          <a href="#">Home</a>
+          <a href="#About">About</a>
+          <a href="#">Companies</a>
+          <a href="#Salary Guide">Salari Guide </a>
+        </div>
+
+        <div class="footer-box">
+          <h3>Contact</h3>
+          <p>📧 support@career.com</p>
+          <p>📞 +91 98765 43210</p>
+          <p>📍 India</p>
+        </div>
+
+        <div class="footer-box">
+          <h3>Follow Us</h3>
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">YouTube</a>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <p class="copyright">
+        © 2026 CareerPoint. All Rights Reserved.
+      </p>
+
+    </footer>
+
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,541 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f7f9fc;
+        }
+        
+          header {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+             background:#8bb6dd;
+            box-shadow: 0 5px 10px #0077B6;
+            position: sticky;
+            top: 0px;
+            
+        }
+       
+
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #6C63FF;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+           
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            transition: .3s;
+           
+        }
+
+        nav ul li a:hover {
+            color: #6C63FF;
+        }
+
+        .btns {
+            display: flex;
+            gap: 15px;
+          
+        }
+
+        button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .login {
+            background: transparent;
+            border: 3px solid #094884;
+            color:#094884;
+        }
+
+        .signup {
+            background:#094884;
+            color: white;
+        }
+
+       .logo span{
+        color: #094884;
+       }
+       
+      .progress-salary-bar {
+        height: 8px;
+        border-radius: 4px;
+        background-color: #e2e8f0;
+        position: relative;
+        margin: 15px 0;
+      }
+
+      .progress-salary-fill {
+        position: absolute;
+        height: 100%;
+        background-color:blue;
+        border-radius: 4px;
+      }
+
+      .marker-dot {
+        width: 14px;
+        height: 14px;
+        background-color: #fff;
+        border: 3px solid blue;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      
+      .table-hover tbody tr {
+        transition: background-color 0.2s ease;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #a5b4fc;
+        box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.15);
+      }
+
+
+
+        .footer{
+    background:#0f172a;
+    color:white;
+    padding:60px 10% 20px;
+   
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+     margin-top:80px;
+}
+
+.footer-box{
+    flex:1;
+    min-width:220px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+}
+
+.footer-box p,
+.footer-box a{
+    display:block;
+    color:#d1d5db;
+    text-decoration:none;
+    margin:8px 0;
+}
+
+.footer-box a:hover{
+    color:#60a5fa;
+}
+
+.footer hr{
+    margin:30px 0 20px;
+    border:0;
+    border-top:1px solid #334155;
+}
+
+.copyright{
+    text-align:center;
+    color:#cbd5e1;
+}
+
+
+
+</style>
+
+</head>
+<body>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+      <div class="container-fluid">
+     <!---------Nav Bar----------->
+         <nav class="fixed-top">
+        <div class="row">
+            <div class="col-sm-12 p-0">
+                <header>
+
+                    <div class="logo d-flex align-items-center" style="margin-left: -30px !important; gap: 15px;">
+                    <img src="{% static 'home/image/icon.jpg' %}" style="height: 45px; width: 45px;">
+
+                <span>Career<span>Point</span></span>
+</div>
+                 
+
+                    <nav>
+                        <ul>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/about">About</a></li>
+                            <li><a href="/postajob">Post a Job</a></li>
+                            <li><a href="/companies">Companies</a></li>
+                            <li><a href="/salariguide">Salari Guide</a></li>
+                        </ul>
+                    </nav>
+
+                  
+
+
+                </header>
+            </div>
+        </div>
+</nav>
+    <!-- Page Header -->
+   
+        <div class="row align-items-center bg-dark text-white" style="height:250px;">
+          <div class="col-md-5" style="margin-top: 100px;">
+            <h4 class="fw-bold ms-3">Explore Market Salaries</h4>
+            <p class="">
+              Analyze up-to-date compensation maps across industries
+            </p>
+          </div>
+          <div class="col-md-7">
+            <!-- Search Bar -->
+           <div class="bg-white p-2 rounded-3 shadow-sm row g-2 m-0 text-dark mt-5">
+              <div class="col-sm-5">
+                <div class="input-group input-group-sm ">
+                  <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-muted"></i></span>
+                  <input type="text" class="form-control border-0 shadow-none"placeholder="Job industry or title..." />
+                </div>
+              </div>
+              <div class="col-sm-4 border-start border-sm-0">
+                <div class="input-group input-group-sm ">
+                  <span class="input-group-text bg-transparent border-0 " ><i class="bi bi-geo-alt text-muted"></i ></span>
+                  <input type="text" class="form-control border-0 shadow-none" placeholder="Location" />
+                </div>
+              </div>
+              <div class="col-sm-3">
+                <button class="btn btn-primary btn-sm w-100 py-2 rounded-2 ">
+                  Analyze
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+    <!-- Main Dashboard Metrics Area -->
+      <div class="container mb-5">
+      <!-- Section Title Overview -->
+      <div class="row mb-4 align-items-center">
+        <div class="col-sm">
+          <h3 class="fw-bold mt-3">Software Engineering Insights</h3>
+          <p class="text-muted mb-0">
+            Based on 14,200 data profiles updated recently.
+          </p>
+        </div>
+        <div class="col-sm-auto mt-2 >
+          <button class="btn btn-sm rounded-2">
+            <i class="bi bi-share me-1 bg-primary-subtle"></i> Share Report
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Range Metrics Summary -->
+      <div class="row g-4 mb-5">
+        <div class="col-md-4">
+          <div class="card p-4 border-0 shadow-sm bg-white rounded-3 h-100 ">
+            <span class="text-primary small text-uppercase " >25th Percentile</span >
+            <h2 class="fw-bold text-dark mt-2 ">$92,400</h2>
+            <p class="text-muted small mb-0">
+              Entry or lower cost-of-living market threshold baseline value.
+            </p>
+          </div>
+        </div>
+         <div class="col-md-4">
+          <div class="card p-4 border-0 shadow-sm bg-white rounded-3 h-100 " >
+            <span class="text-primary small text-uppercase" >National Median Average</span >
+            <h2 class="fw-bold text-dark mt-2"> $134,800 <span class="fs-6 text-success fw-normal"><i class="bi bi-graph-up-arrow"></i></span >
+            </h2>
+            <p class="text-muted small mb-0">
+              Most common mid-tier baseline compensation standard recorded
+              globally.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 border-0 shadow-sm bg-white rounded-3 h-100">
+            <span class="text-primary small text-uppercase " >90th Percentile</span >
+            <h2 class="fw-bold text-dark mt-2 ">$194,500</h2>
+            <p class="text-muted small mb-0">
+              Senior executive talent allocations or high cost-of-living
+              premiums.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- LEFT COLUMN: Role Details Stack -->
+        <div class="col-lg-8">
+          <div class="card p-4 border bg-white rounded-3 shadow-sm mb-4">
+            <h5 class="fw-bold mb-4">Salary Distribution Breakdown</h5>
+
+            <!-- Role Line 1 -->
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-semibold text-dark">Frontend Engineer</span>
+                <span class="text-muted small">$85k - $145k</span>
+              </div>
+              <div class="progress-salary-bar">
+                <div class="progress-salary-fill"style="left: 25%; width: 50%" ></div>
+                <div class="marker-dot color:blue;" style="left: 50%"></div>
+              </div>
+            </div>
+
+            <!-- Role Line 2 -->
+            <div class="mb-4">
+              <div
+                class="d-flex justify-content-between align-items-center mb-1"
+              >
+                <span class="fw-semibold text-dark">Fullstack Developer</span>
+                <span class="text-muted small">$95k - $165k</span>
+              </div>
+              <div class="progress-salary-bar">
+                <div class="progress-salary-fill"style="left: 35%; width: 55%" ></div>
+                <div class="marker-dot" style="left: 62%"></div>
+              </div>
+            </div>
+
+            <!-- Role Line 3 -->
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-1" >
+                <span class="fw-semibold text-dark">DevOps Architect</span>
+                <span class="text-muted small">$120k - $190k</span>
+              </div>
+              <div class="progress-salary-bar">
+                <div class="progress-salary-fill" style="left: 50%; width: 45%" ></div>
+                <div class="marker-dot" style="left: 75%"></div>
+              </div>
+            </div>
+
+            <!-- Role Line 4 -->
+            <div class="mb-2">
+              <div class="d-flex justify-content-between align-items-center mb-1" >
+                <span class="fw-semibold text-dark">UI/UX Product Designer</span >
+                <span class="text-muted small">$78k - $130k</span>
+              </div>
+              <div class="progress-salary-bar">
+                <div class="progress-salary-fill"style="left: 15%; width: 48%" ></div>
+                <div class="marker-dot" style="left: 40%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Tabular List Representation -->
+          <div class="card border bg-white rounded-3 shadow-sm overflow-hidden">
+            <div class="p-4 border-bottom">
+              <h5 class="fw-bold mb-0">Comprehensive Role Comparison</h5>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-secondary small text-uppercase">
+                  <tr>
+                    <th class="ps-4">Job Specification Title</th>
+                    <th>Entry Rate</th>
+                    <th>Median Average</th>
+                    <th class="pe-4 text-end">Market Trend</th>
+                  </tr>
+                </thead>
+                <tbody class="small">
+                  <tr>
+                    <td class="ps-4 fw-semibold text-dark">
+                      Mobile Application Specialist (iOS/Android)
+                    </td>
+                    <td>$90,000</td>
+                    <td class="fw-semibold text-primary">$138,000</td>
+                    <td class="pe-4 text-end ">
+                      <i class="bi bi-arrow-up-right me-1"></i>High Growth
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4 fw-semibold text-dark">
+                      Security Infrastructure Architect
+                    </td>
+                    <td>$115,000</td>
+                    <td class="fw-semibold text-primary">$165,000</td>
+                    <td class="pe-4 text-end">
+                      <i class="bi bi-arrow-up-right me-1"></i>High Growth
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4 fw-semibold text-dark">
+                      QA Systems Automation Engineer
+                    </td>
+                    <td>$70,000</td>
+                    <td class="fw-semibold text-primary">$104,000</td>
+                    <td class="pe-4 text-end">
+                      <i class="bi bi-dash me-1"></i>Stable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4 fw-semibold text-dark">
+                      Data Metrics & BI Specialist
+                    </td>
+                    <td>$82,000</td>
+                    <td class="fw-semibold text-primary">$118,000</td>
+                    <td class="pe-4 text-end text-">
+                      <i class="bi bi-arrow-up-right me-1"></i>Growing
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Location/Context Side widgets -->
+        <div class="col-lg-4">
+          <div class="card p-4 border bg-white rounded-3 shadow-sm mb-4">
+            <h6 class="fw-bold mb-3 text-uppercase small tracking-wider text-secondary" >
+              Top Highest Paying Locations
+            </h6>
+            <div class="d-grid gap-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div> <span class="d-block fw-semibold text-dark small">San Francisco, CA</span >
+                  <span class="text-muted style-text-size sub-text"style="font-size: 0.75rem">+24% Above Average</span>
+                </div>
+                <span class="badge bg-light text-dark border fw-bold"
+                  >$167,000</span
+                >
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="d-block fw-semibold text-dark small"
+                    >New York, NY</span
+                  >
+                  <span
+                    class="text-muted style-text-size sub-text"
+                    style="font-size: 0.75rem"
+                    >+18% Above Average</span
+                  >
+                </div>
+                <span class="badge bg-light text-dark border fw-bold"
+                  >$159,000</span
+                >
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="d-block fw-semibold text-dark small"
+                    >Seattle, WA</span
+                  >
+                  <span
+                    class="text-muted style-text-size sub-text"
+                    style="font-size: 0.75rem"
+                    >+12% Above Average</span
+                  >
+                </div>
+                <span class="badge bg-light text-dark border fw-bold"
+                  >$151,000</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Call To Action Sidebar Widget Card banner -->
+          <div
+            class="card p-4 text-white rounded-3 border-0 bg-dark position-relative overflow-hidden"
+            style=" background: linear-gradient(135deg, bg-secondary-subtle 0%,  #1e293b 100%) !important;" >
+            <div class="position-relative z-index-2">
+              <h5 class="fw-bold mb-2">Are you being paid fairly?</h5>
+              <p class="text-muted small mb-4 opacity-75" style="color: white;">
+                Upload anonymously to unlock specific salary comparison trackers
+                based on exact skill sets.
+              </p>
+              <button class="btn btn-primary btn-sm w-100 py-2 rounded-2 fw-semibold">  Contribute Salary</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+    <!-- Footer -->
+     <footer class="footer mt-5">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>Career Point</h3>
+            <p>Advertise Your jobs millions of monthly users and search 15.8
+                millions CVs in our database.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+             <a href="#About">About</a>
+            <a href="#Job">Job</a>
+            <a href="#Companies">Companies</a>
+            <a href="#Salary Guide">Salary Guide</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>📧 support@CareerPoint.com</p>
+            <p>📞 +91 98765 43210</p>
+            <p>📍 India</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Follow Us</h3>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">YouTube</a>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        © 2026 Career Point. All Rights Reserved.
+    </p>
+
+</footer>
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+ 
+
+</body>
+</html>
+
